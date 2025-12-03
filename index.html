@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartTrac Portal - Integrated</title>
+   <title>Auto Horizontal Scroll</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>SmartTrac</h2>
+        <button class="toggle-btn" id="toggleSidebar">☰</button>
+      </div>
+      <ul>
+        <li class="active">Dashboard</li>
+        <li>Tickets</li>
+        <li>Reports</li>
+        <li>Settings</li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="subtitle">Overview of all tickets and current status</p>
+      </header>
+
+      <section class="dashboard">
+        <div class="cards">
+          <div class="card total-tickets">
+            <div class="icon">🎫</div>
+            <div class="text">
+              <h3>Total Tickets</h3>
+              <p id="totalTickets">—</p>
+            </div>
+          </div>
+          <div class="card open-tickets">
+            <div class="icon">🟢</div>
+            <div class="text">
+              <h3>Open Tickets</h3>
+              <p id="openTickets">—</p>
+            </div>
+          </div>
+          <div class="card closed-tickets">
+            <div class="icon">✅</div>
+            <div class="text">
+              <h3>Closed Tickets</h3>
+              <p id="closedTickets">—</p>
+            </div>
+          </div>
+          <div class="card high-priority">
+            <div class="icon">⚠️</div>
+            <div class="text">
+              <h3>Sev1 Tickets</h3>
+              <p id="sev1Count">—</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart removed per request -->
+      </section>
+
+      <section class="tickets">
+        <h2 class="section-title">Tickets</h2>
+        <p class="subtitle">Click a ticket row to view details</p>
+
+        <div class="filters">
+          <input type="text" id="searchInput" placeholder="Search by Ticket ID or text...">
+          <select id="statusFilter">
+            <option value="">Status: All</option>
+            <option value="Open">Open</option>
+            <option value="Closed">Closed</option>
+            <option value="In Progress">In Progress</option>
+          </select>
+          <select id="severityFilter">
+            <option value="">Severity: All</option>
+            <option value="Sev1">Sev1</option>
+            <option value="Sev2">Sev2</option>
+            <option value="Sev3">Sev3</option>
+          </select>
+        </div>
+
+        <div class="table-wrapper">
+          <table id="ticketsTable">
+            <thead id="ticketsHead"></thead>
+            <tbody id="ticketsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer>
+        <p>&copy; 2025 SmartTrac Portal</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Ticket Modal -->
+  <div class="modal" id="ticketModal">
+    <div class="modal-content">
+      <span class="close" id="closeModal">&times;</span>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- App script (fetches tickets.json and builds UI) -->
+  <script src="script.js"></script>
+</body>
+</html>
+
+
